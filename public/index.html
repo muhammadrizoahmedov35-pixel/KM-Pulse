@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="KM Pulse — so‘rovnomada ishtirok eting va o‘z fikringizni bildiring.">
+  <title>KM Pulse — Fikringizni bildiring</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hologram">Asosiy oynaga o‘tish</a>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="KM Pulse bosh sahifa">
+      <svg viewBox="0 0 44 32" width="42" height="30" aria-hidden="true"><path d="M2 16h10L17 5l8 23 6-15 5 3h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>KM<span class="logo-accent"> Pulse</span></span>
+    </a>
+    <div class="top-actions">
+      <button type="button" id="home-nav" class="quiet" hidden>Bosh menyu</button>
+      <button type="button" id="motion-toggle" class="quiet" aria-pressed="false">Animatsiya: yoqilgan</button>
+    </div>
+  </header>
+
+  <main class="stage sleeping" id="stage">
+    <!-- The room is a static image; all the robot mechanics, projection and panel are independent animated layers. -->
+    <svg id="beams" class="beams" aria-hidden="true">
+      <defs><linearGradient id="beam-color" x1="0%" y1="0%" x2="100%" y2="60%"><stop offset="0%" stop-color="#6bffff" stop-opacity=".78"/><stop offset="40%" stop-color="#47d4fc" stop-opacity=".2"/><stop offset="100%" stop-color="#47d4fc" stop-opacity=".025"/></linearGradient></defs>
+      <polygon id="beam-left" fill="url(#beam-color)"/><polygon id="beam-right" fill="url(#beam-color)"/>
+    </svg>
+
+    <div class="robot-column" id="robot-column" aria-hidden="true">
+      <div class="robot" id="robot">
+        <div class="antenna" id="antenna">
+          <svg viewBox="0 0 28 160" width="100%" height="100%">
+            <defs><linearGradient id="antenna-metal"><stop stop-color="#6a708c"/><stop offset=".4" stop-color="#f0f6fa"/><stop offset=".72" stop-color="#b8c3d7"/><stop offset="1" stop-color="#49506d"/></linearGradient></defs>
+            <circle cx="14" cy="7" r="5" fill="url(#antenna-metal)"/>
+            <rect x="11" y="12" width="6" height="130" rx="3" fill="url(#antenna-metal)"/>
+            <rect x="8" y="126" width="12" height="28" rx="5" fill="url(#antenna-metal)"/>
+          </svg>
+        </div>
+        <img class="robot-image" src="assets/puls.png" alt="" width="1254" height="1254">
+        <svg id="face" class="face" viewBox="0 0 1254 1254" aria-hidden="true">
+          <g id="left-eye" class="eye"></g><g id="right-eye" class="eye"></g><g id="mouth"></g>
+        </svg>
+        <span class="beam-anchor" id="left-anchor"></span><span class="beam-anchor" id="right-anchor"></span>
+      </div>
+      <div class="robot-caption" id="robot-caption"><span class="status-light"></span>PULS</div>
+    </div>
+
+    <section id="intro" class="intro">
+      <div class="intro-content">
+        <h1>Ovozingizni<br>kashf eting.</h1>
+        <button type="button" class="capsule" id="open-capsule" aria-label="Qutini ochish va PULS robotini uyg‘otish">
+          <span class="capsule-spark"></span>
+          <img class="capsule-bottom" src="assets/capsule.png" alt="" width="1312" height="1199">
+          <img class="capsule-lid" src="assets/capsule.png" alt="" width="1312" height="1199">
+        </button>
+        <p class="intro-instruction">Qutiga teging va PULS’ni uyg‘oting.</p>
+        <button type="button" id="skip-intro" class="quiet skip-intro">Kirishni o‘tkazish</button>
+      </div>
+    </section>
+
+    <section class="hologram" id="hologram" aria-label="KM Pulse golografik boshqaruv oynasi" hidden>
+      <div class="holo-top"><span class="holo-pulse" aria-hidden="true"></span><span id="holo-label">Bosh menyu</span><span class="top-ornament" aria-hidden="true"></span></div>
+      <div class="panel-body" id="panel-body"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="end-screen" id="end-screen" hidden>
+      <h2>So‘rovnoma yakunlandi.</h2>
+      <button type="button" class="primary" id="wake-again">Bosh menyuga qaytish</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 KM Pulse</span>
+    <a href="https://komilovam-unicv.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Platforma muallifi: KomilovaM, CV sayti">KomilovaM ✦</a>
+  </footer>
+  <noscript><p class="noscript">KM Pulse ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+</body>
+</html>
