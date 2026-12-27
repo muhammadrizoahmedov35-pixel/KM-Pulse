@@ -115,19 +115,32 @@ function drawBeams(now=0){
     const sr=stage.getBoundingClientRect(),h=holo.getBoundingClientRect();
     const svg=$('beams');
     svg.setAttribute('viewBox','0 0 '+sr.width+' '+sr.height);
+    // All projections travel upward from the two eye centres to the panel,
+    // with separate fans and a shared cyan gradient oriented by the layout.
     const mobile=innerWidth<=650;
+    const gradient=$('beam-color');
+    if(gradient){
+      gradient.setAttribute('x1','0%');gradient.setAttribute('y1','100%');
+      gradient.setAttribute('x2','100%');gradient.setAttribute('y2','0%');
+    }
     for(const [i,anchor,beam] of [[0,'left-anchor','beam-left'],[1,'right-anchor','beam-right']]){
       const a=$(anchor).getBoundingClientRect();
       const sx=a.left+a.width/2-sr.left,sy=a.top+a.height/2-sr.top;
       let p2,p3;
       if(mobile){
-        const start=i===0?.07:.52,end=i===0?.48:.93;
-        p2=[h.left+h.width*start-sr.left,h.top-sr.top+3];
-        p3=[h.left+h.width*end-sr.left,h.top-sr.top+3];
+        const start=i===0?.06:.35,end=i===0?.44:.83;
+        // The screen is above the robot on phones: meet its bottom edge.
+        const bottom=h.top+h.height-sr.top-2;
+        p2=[h.left+h.width*start-sr.left,bottom];
+        p3=[h.left+h.width*end-sr.left,bottom];
       }else{
-        const start=i===0?.13:.49,end=i===0?.47:.86;
-        p2=[h.left+3-sr.left,h.top+h.height*start-sr.top];
-        p3=[h.left+3-sr.left,h.top+h.height*end-sr.top];
+        // The screen is upper-right on wide displays. Anchor both fans
+        // to its left edge, keeping the targets above the eyes where possible.
+        const top=h.top-sr.top;
+        const available=Math.max(6,Math.min(h.height,sy-top-8));
+        const start=i===0?.10:.41,end=i===0?.48:.90;
+        p2=[h.left+3-sr.left,top+available*start];
+        p3=[h.left+3-sr.left,top+available*end];
       }
       $(beam).setAttribute('points',sx+','+sy+' '+p2.join(',')+' '+p3.join(','));
     }
