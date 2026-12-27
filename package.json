@@ -1,0 +1,9 @@
+{
+  "name": "km-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test", "dev": "node --env-file-if-exists=.env lib/dev-server.js" },
+  "dependencies": { "mysql2": "^3.14.0" }
+}
